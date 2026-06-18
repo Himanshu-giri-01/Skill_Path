@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="{{ theme }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}SkillPath{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="SkillPath home">
+            <span class="brand-mark">S</span>
+            <span>SkillPath</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a href="{{ url_for('careers') if g.user else url_for('index') }}">Careers</a>
+            {% if g.user %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('current_roadmap') }}">Roadmap</a>
+            {% endif %}
+        </nav>
+        <div class="header-actions">
+            <div class="theme-switcher" aria-label="Theme">
+                <a class="{{ 'active' if theme == 'dark' else '' }}" href="{{ url_for('set_theme', mode='dark') }}">Dark</a>
+                <a class="{{ 'active' if theme == 'light' else '' }}" href="{{ url_for('set_theme', mode='light') }}">Light</a>
+            </div>
+            {% if g.user %}
+                <a class="button ghost small" href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a class="button ghost small" href="{{ url_for('login') }}">Login</a>
+                <a class="button primary small" href="{{ url_for('register') }}">Start</a>
+            {% endif %}
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-stack" role="status" aria-live="polite">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span>SkillPath {{ today_year }}</span>
+        <span>Python-powered roadmaps, progress, XP, and career momentum.</span>
+    </footer>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

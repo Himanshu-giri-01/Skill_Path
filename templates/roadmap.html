@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ career.career_name }} Roadmap | SkillPath{% endblock %}
+{% block content %}
+<section class="roadmap-head">
+    <div>
+        <p class="eyebrow">Roadmap</p>
+        <h1>{{ career.career_name }}</h1>
+        <p>{{ career.summary }}</p>
+    </div>
+    <div class="roadmap-score">
+        <span>{{ stats.progress }}%</span>
+        <small>{{ stats.skills_completed }}/{{ stats.skills_total }} complete</small>
+    </div>
+</section>
+
+<section class="roadmap-progress-band">
+    <div class="progress-track big"><span style="width: {{ stats.progress }}%"></span></div>
+    <div class="progress-meta">
+        <span>Level {{ stats.level }}</span>
+        <span>{{ stats.xp }} XP</span>
+        <span>{{ stats.streak_days }} day streak</span>
+    </div>
+</section>
+
+<section class="roadmap-timeline">
+    {% for skill in skills %}
+        {% set topics = skill.topics|json_list %}
+        {% set resources = skill.resources|json_list %}
+        <article class="roadmap-node {{ 'complete' if skill.completed else '' }}" id="skill-{{ skill.id }}" style="--i: {{ loop.index }}">
+            <div class="node-index">{{ loop.index }}</div>
+            <details {% if loop.first or skill.completed %}open{% endif %}>
+                <summary>
+                    <span>
+                        <strong>{{ skill.skill_name }}</strong>
+                        <small>{{ skill.duration }}</small>
+                    </span>
+                    <span class="node-status">{{ "Complete" if skill.completed else "Open" }}</span>
+                </summary>
+                <div class="node-body">
+                    <p>{{ skill.description }}</p>
+                    <div class="detail-grid">
+                        <div>
+                            <h3>Topics</h3>
+                            <ul>
+                                {% for topic in topics %}
+                                    <li>{{ topic }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Resources</h3>
+                            <ul>
+                                {% for resource in resources %}
+                                    <li>{{ resource }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <form method="post" action="{{ url_for('toggle_skill', skill_id=skill.id) }}">
+                        <button class="button {{ 'ghost' if skill.completed else 'primary' }}" type="submit">
+                            {{ "Mark Incomplete" if skill.completed else "Complete Skill +100 XP" }}
+                        </button>
+                    </form>
+                </div>
+            </details>
+        </article>
+    {% endfor %}
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Achievements</p>
+        <h2>Roadmap rewards</h2>
+    </div>
+    <div class="achievement-grid">
+        {% for achievement in achievements %}
+            <article class="achievement {{ 'unlocked' if achievement.unlocked else '' }}">
+                <span>{{ achievement.icon }}</span>
+                <h3>{{ achievement.title }}</h3>
+                <p>{{ achievement.description }}</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

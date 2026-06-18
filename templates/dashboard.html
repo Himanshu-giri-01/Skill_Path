@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SkillPath{% endblock %}
+{% block content %}
+<section class="dashboard-hero">
+    <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1>Hello {{ g.user.username }}</h1>
+        <p>Level {{ stats.level }} with {{ stats.xp }} XP. Keep the path warm and the next unlock gets closer.</p>
+    </div>
+    <div class="level-orbit">
+        <span>Level</span>
+        <strong data-count="{{ stats.level }}">{{ stats.level }}</strong>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="metric-card">
+        <span>XP</span>
+        <strong data-count="{{ stats.xp }}">{{ stats.xp }}</strong>
+        <p>{{ stats.next_xp - stats.xp }} XP to Level {{ stats.next_level }}</p>
+    </article>
+    <article class="metric-card">
+        <span>Skills Done</span>
+        <strong>{{ stats.skills_completed }}/{{ stats.skills_total }}</strong>
+        <p>{{ stats.progress }}% roadmap progress</p>
+    </article>
+    <article class="metric-card">
+        <span>Days Active</span>
+        <strong data-count="{{ stats.streak_days }}">{{ stats.streak_days }}</strong>
+        <p>Current learning streak</p>
+    </article>
+</section>
+
+<section class="dashboard-layout">
+    <div class="panel wide">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">Current goal</p>
+                <h2>{{ selected_career.career_name if selected_career else "No active goal yet" }}</h2>
+            </div>
+            <a class="button secondary small" href="{{ url_for('careers') }}">Change</a>
+        </div>
+        <div class="progress-track big"><span style="width: {{ stats.progress }}%"></span></div>
+        <div class="progress-meta">
+            <span>{{ stats.progress }}% complete</span>
+            <span>{{ stats.skills_completed }} of {{ stats.skills_total }} skills</span>
+        </div>
+        {% if selected_career %}
+            <a class="button primary" href="{{ url_for('roadmap', career_id=selected_career.id) }}">Open Roadmap</a>
+        {% else %}
+            <a class="button primary" href="{{ url_for('careers') }}">Choose Career</a>
+        {% endif %}
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">XP gained</p>
+                <h2>Last 7 days</h2>
+            </div>
+        </div>
+        <div class="bar-chart" aria-label="Skills completed over the last 7 days">
+            {% for point in chart_points %}
+                <div class="bar-column">
+                    <span style="height: {{ point.height }}%"></span>
+                    <small>{{ point.label }}</small>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Achievements</p>
+        <h2>Unlocks earned by staying consistent.</h2>
+    </div>
+    <div class="achievement-grid">
+        {% for achievement in achievements %}
+            <article class="achievement {{ 'unlocked' if achievement.unlocked else '' }}">
+                <span>{{ achievement.icon }}</span>
+                <h3>{{ achievement.title }}</h3>
+                <p>{{ achievement.description }}</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

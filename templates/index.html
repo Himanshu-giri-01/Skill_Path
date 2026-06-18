@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}SkillPath | Interactive Career Roadmaps{% endblock %}
+{% block content %}
+<section class="hero">
+    <canvas class="particle-canvas" data-particles aria-hidden="true"></canvas>
+    <div class="hero-copy">
+        <p class="eyebrow">AI career roadmap studio</p>
+        <h1>Become Anything. Follow the Roadmap. Track Your Progress.</h1>
+        <p class="hero-text">SkillPath turns a career goal into a living roadmap with ordered skills, resources, XP, levels, streaks, and achievements.</p>
+        <div class="hero-actions">
+            <a class="button primary large" href="{{ url_for('register') }}">Generate Roadmap</a>
+            <a class="button secondary large" href="{{ url_for('careers') if g.user else url_for('login') }}">Explore Careers</a>
+        </div>
+        <div class="hero-proof" aria-label="SkillPath highlights">
+            <span><strong>8</strong> curated paths</span>
+            <span><strong>AI</strong> custom goals</span>
+            <span><strong>XP</strong> progress engine</span>
+        </div>
+    </div>
+    <aside class="hero-panel" aria-label="SkillPath preview">
+        <div class="preview-topline">
+            <span class="status-dot"></span>
+            <span>Generated roadmap preview</span>
+        </div>
+        <div class="preview-command">
+            <span>Goal</span>
+            <strong>Red Teamer</strong>
+        </div>
+        <div class="mini-roadmap">
+            <span>Linux</span>
+            <span>Networking</span>
+            <span>Python</span>
+            <span>Web Security</span>
+            <span>CTFs</span>
+        </div>
+        <div class="preview-progress">
+            <div>
+                <strong>Level 3</strong>
+                <span>350 XP</span>
+            </div>
+            <div class="progress-track"><span style="width: 62%"></span></div>
+        </div>
+    </aside>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Career paths</p>
+        <h2>Start from a curated roadmap or generate your own.</h2>
+    </div>
+    <div class="career-strip">
+        {% for career in careers %}
+            <a class="career-pill" href="{{ url_for('login') if not g.user else url_for('roadmap', career_id=career.id) }}">{{ career.career_name }}</a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="feature-band">
+    <div class="feature">
+        <span class="feature-icon">XP</span>
+        <h3>Progress that feels alive</h3>
+        <p>Every completed skill updates XP, level, completion percentage, and achievements through Python-backed state.</p>
+    </div>
+    <div class="feature">
+        <span class="feature-icon">AI</span>
+        <h3>Generated roadmaps</h3>
+        <p>Use the built-in generator immediately, or add an OpenAI API key for live AI-generated custom career paths.</p>
+    </div>
+    <div class="feature">
+        <span class="feature-icon">UI</span>
+        <h3>Premium by default</h3>
+        <p>Dark and light themes, responsive layouts, motion, and a roadmap page designed as the main event.</p>
+    </div>
+</section>
+{% endblock %}

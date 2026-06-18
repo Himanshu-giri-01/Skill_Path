@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Careers | SkillPath{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Career selection</p>
+    <h1>Choose a path or generate a new one.</h1>
+    <p>Curated roadmaps are ready now. Custom goals are generated in Python, and can use OpenAI when OPENAI_API_KEY is configured.</p>
+</section>
+
+<section class="generator-band">
+    <form method="post" class="generator-form">
+        <label>
+            Generate a custom AI roadmap
+            <input name="career_name" placeholder="Example: Cloud Security Engineer" required>
+        </label>
+        <button class="button primary" type="submit">Generate</button>
+    </form>
+</section>
+
+<section class="career-grid">
+    {% for career in careers %}
+        <article class="career-card">
+            <div>
+                <p class="eyebrow">{{ "AI generated" if career.generated else "Curated path" }}</p>
+                <h2>{{ career.career_name }}</h2>
+                <p>{{ career.summary }}</p>
+            </div>
+            <div class="career-card-footer">
+                <span>{{ career.skill_count }} skills</span>
+                <span>{{ career.completed_count }} done</span>
+            </div>
+            <form method="post" action="{{ url_for('select_career', career_id=career.id) }}">
+                <button class="button secondary full" type="submit">Select Path</button>
+            </form>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}
